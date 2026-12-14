@@ -39,7 +39,7 @@ header{padding:20px 18px 12px;display:flex;justify-content:space-between;align-i
  <div class="card"><div class="formgrid"><div class="field"><label>Тип</label><select id="filter" onchange="renderHistory()"><option value="all">Все операции</option><option value="income">Доходы</option><option value="expense">Расходы</option></select></div><div class="field"><label>Период</label><select id="period" onchange="renderHistory()"><option value="all">За всё время</option><option value="month">Этот месяц</option></select></div></div></div><div id="transactions"></div>
  <div class="card"><h3 style="margin:0 0 8px">Импорт выписки CSV</h3><p class="tiny">Файл обрабатывается в браузере на устройстве. Поддерживаются CSV с колонками «дата», «сумма», «описание», «тип». Форматы банков различаются — проверь операции после импорта.</p><input type="file" id="csvFile" accept=".csv,text/csv,text/plain" onchange="importCSV(event)"><div id="importStatus" class="tiny"></div><div class="actions"><button class="btn secondary" onclick="exportCSV()">Экспортировать операции</button></div></div>
 </section>
-<section id="learn" class="page"><h2>Академия MONEY QUEST</h2>
+<section id="learn" class="page"><h2>Академия MONEY QUEST <span class="pill">версия 2.1</span></h2>
  <p class="tiny">Полноценный мини-курс: изучай тему, разбирай примеры и проходи проверку знаний. Прогресс обучения сохраняется на этом устройстве.</p>
  <div class="card"><div class="eyebrow">ТВОЁ ОБУЧЕНИЕ</div><div class="planline"><span>Завершено уроков</span><strong id="lessonProgress">0 из 6</strong></div><progress id="lessonBar" max="6" value="0"></progress></div>
  <details class="lesson"><summary>Урок 1. Личный бюджет: куда уходят деньги</summary><div class="lessonBody">
