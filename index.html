@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081511">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MONEY QUEST">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<title>MONEY QUEST</title>
+<style>
+:root{color-scheme:dark;--bg:#07110e;--panel:#10221b;--green:#57dda2;--muted:#9bb5a8;--line:#244236;--orange:#ffb36b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1b4935 0,transparent 42%),var(--bg);color:#f3fff8;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(82px + env(safe-area-inset-bottom))}
+header{padding:20px 18px 12px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:12px;letter-spacing:2px;color:var(--green);font-weight:900}.tag{color:var(--muted);font-size:12px;margin-top:5px}.wrap{padding:0 16px;max-width:680px;margin:auto}.hero{background:linear-gradient(140deg,#16432f,#0e211a 70%);border:1px solid #2d6048;border-radius:24px;padding:20px;box-shadow:0 15px 40px #0005}.eyebrow{font-size:11px;letter-spacing:1.5px;color:#b1d5c2;font-weight:800}.balance{font-size:34px;font-weight:850;letter-spacing:-1px;margin:9px 0 16px;overflow-wrap:anywhere}.row{display:flex;gap:10px}.stat{flex:1;background:#ffffff0b;border:1px solid #ffffff12;border-radius:16px;padding:13px;min-width:0}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:16px;margin-top:6px;overflow-wrap:anywhere}.green{color:var(--green)}.orange{color:var(--orange)}.section{margin-top:22px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.section h2{font-size:17px;margin:0}.btn{border:0;border-radius:13px;padding:11px 14px;background:var(--green);color:#062016;font-weight:800;font-size:13px}.btn.secondary{background:#1b3529;color:#d9ffea;border:1px solid var(--line)}.btn.ghost{background:transparent;color:var(--green);padding:7px}.card{background:linear-gradient(150deg,#12271e,#0d1b16);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}.goalrow,.taskrow,.txrow{display:flex;align-items:center;gap:10px}.goalrow .grow,.txrow .grow{flex:1;min-width:0}.goalrow strong,.txrow strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sub{font-size:12px;color:var(--muted);margin-top:4px}progress{width:100%;height:8px;accent-color:var(--green);margin:10px 0 3px}progress::-webkit-progress-bar{background:#243a30;border-radius:9px}progress::-webkit-progress-value{background:var(--green);border-radius:9px}.xpbar{height:8px;background:#284236;border-radius:20px;overflow:hidden;margin-top:8px}.xpbar span{display:block;height:100%;background:var(--green)}.taskrow{padding:11px 0;border-bottom:1px solid #20382d}.taskrow:last-child{border:0}.taskrow input{width:19px;height:19px;accent-color:var(--green)}.taskrow .grow{flex:1}.pill{font-size:11px;color:var(--green);background:#173a2a;padding:5px 8px;border-radius:20px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#09140ff2;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:5}.tab{background:none;border:0;color:#91a99c;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 10px}.tab b{font-size:19px}.tab.active{color:var(--green)}.page{display:none}.page.active{display:block}.empty{color:var(--muted);font-size:13px;line-height:1.5;padding:12px 2px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}input,select{width:100%;background:#0a1812;color:#f3fff8;border:1px solid #315343;border-radius:11px;padding:12px;font:inherit;min-width:0}label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}.field{margin-bottom:10px}.wide{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.positive{color:var(--green)}.negative{color:var(--orange)}.tip{line-height:1.5;color:#d4e9dc;font-size:13px}.tiny{font-size:11px;color:var(--muted);line-height:1.5}.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:10}.modal.show{display:flex}.sheet{background:#10221b;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));width:100%;max-height:88vh;overflow:auto}.sheet h3{margin:0 0 16px}.sheet .field{margin-bottom:12px}.sheetActions{display:flex;gap:10px;margin-top:16px}.sheetActions button{flex:1}.notice{font-size:12px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<header><div><div class="brand">✦ MONEY QUEST</div><div class="tag">Твои деньги. Твои цели. Твой прогресс.</div></div><div class="pill" id="levelPill">Уровень 1</div></header>
+<main class="wrap">
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="eyebrow">ТВОЙ ФИНАНСОВЫЙ БАЛАНС</div><div class="balance" id="balance">0 ₽</div>
+  <div class="row"><div class="stat"><small>Доходы за месяц</small><strong class="green" id="income">0 ₽</strong></div><div class="stat"><small>Расходы за месяц</small><strong class="orange" id="expenses">0 ₽</strong></div></div>
+  <div style="margin-top:16px;display:flex;justify-content:space-between;font-size:12px"><span>⭐ <b id="xp">0 XP</b></span><span class="muted" id="xpNext">0 / 100 XP</span></div><div class="xpbar"><span id="xpBar" style="width:0%"></span></div>
+ </div>
+ <div class="section"><div class="sectionhead"><h2>Быстрое действие</h2></div><div class="row"><button class="btn" style="flex:1" onclick="openModal('txModal')">＋ Операция</button><button class="btn secondary" style="flex:1" onclick="openModal('goalModal')">◎ Цель</button></div></div>
+ <div class="section"><div class="sectionhead"><h2>Твои цели</h2><button class="btn ghost" onclick="showPage('goals')">Все →</button></div><div id="homeGoals"></div></div>
+ <div class="section"><div class="sectionhead"><h2>Квесты на сегодня</h2><span class="pill" id="questCount">0/3</span></div><div class="card" id="homeQuests"></div></div>
+ <div class="section"><div class="sectionhead"><h2>Последние операции</h2><button class="btn ghost" onclick="showPage('history')">История →</button></div><div id="recent"></div></div>
+</section>
+<section id="goals" class="page"><div class="sectionhead"><h2>Мои накопления</h2><button class="btn" onclick="openModal('goalModal')">＋ Цель</button></div><div id="allGoals"></div><div class="card tip">💡 Разбей большую мечту на небольшие взносы. Регулярность важнее идеальной суммы.</div></section>
+<section id="history" class="page">
+ <div class="sectionhead"><h2>История операций</h2><button class="btn" onclick="openModal('txModal')">＋ Добавить</button></div>
+ <div class="card"><div class="formgrid"><div class="field"><label>Тип</label><select id="filter" onchange="renderHistory()"><option value="all">Все операции</option><option value="income">Доходы</option><option value="expense">Расходы</option></select></div><div class="field"><label>Период</label><select id="period" onchange="renderHistory()"><option value="all">За всё время</option><option value="month">Этот месяц</option></select></div></div></div><div id="transactions"></div>
+ <div class="card"><h3 style="margin:0 0 8px">Импорт выписки CSV</h3><p class="tiny">Файл обрабатывается в браузере на устройстве. Поддерживаются CSV с колонками «дата», «сумма», «описание», «тип». Форматы банков различаются — проверь операции после импорта.</p><input type="file" id="csvFile" accept=".csv,text/csv,text/plain" onchange="importCSV(event)"><div id="importStatus" class="tiny"></div><div class="actions"><button class="btn secondary" onclick="exportCSV()">Экспортировать операции</button></div></div>
+</section>
+<section id="learn" class="page"><h2>Финансовая грамотность</h2>
+ <div class="card"><div class="eyebrow">СОВЕТ ДНЯ · 01</div><h3>Сначала заплати себе</h3><p class="tip">Когда получаешь доход, сначала отложи заранее выбранную сумму на цель или резерв. Так накопления становятся привычкой, а не тем, что остаётся в конце месяца.</p></div>
+ <div class="card"><div class="eyebrow">ПРАВИЛО · 02</div><h3>Разделяй потребности и желания</h3><p class="tip">Перед необязательной покупкой сделай паузу на сутки. Спроси себя: «Я всё ещё хочу это завтра? Вписывается ли покупка в мой план?»</p></div>
+ <div class="card"><div class="eyebrow">ПРАКТИКА · 03</div><h3>Создай резерв</h3><p class="tip">Начни с небольшой достижимой суммы. Финансовая подушка помогает справляться с неожиданными расходами без долгов.</p></div>
+ <div class="card"><div class="eyebrow">ВАЖНО</div><p class="tip">Приложение помогает вести личный бюджет и обучаться. Оно не подключается к банку и не даёт инвестиционных рекомендаций.</p></div>
+</section>
+<section id="settings" class="page"><h2>Настройки и данные</h2><div class="card"><h3>Резервная копия</h3><p class="tiny">Сохрани файл резервной копии в «Файлы» или iCloud Drive. Данные также можно восстановить из такого файла.</p><div class="actions"><button class="btn" onclick="backup()">Скачать резервную копию</button><button class="btn secondary" onclick="document.getElementById('restoreFile').click()">Восстановить</button><input id="restoreFile" class="hide" type="file" accept=".json,application/json" onchange="restore(event)"></div></div>
+ <div class="card"><h3>Сброс данных</h3><p class="tiny">Удалит все операции, цели и прогресс на этом устройстве. Сначала сделай резервную копию.</p><button class="btn secondary" onclick="resetData()">Сбросить всё</button></div>
+ <p class="tiny">MONEY QUEST — локальный персональный трекер. Не вводи пароли от банков и данные карт.</p></section>
+</main>
+<nav class="tabs"><button class="tab active" data-page="home" onclick="showPage('home')"><b>⌂</b>Главная</button><button class="tab" data-page="goals" onclick="showPage('goals')"><b>◎</b>Цели</button><button class="tab" data-page="history" onclick="showPage('history')"><b>↕</b>Операции</button><button class="tab" data-page="learn" onclick="showPage('learn')"><b>✦</b>Учиться</button><button class="tab" data-page="settings" onclick="showPage('settings')"><b>⚙</b>Данные</button></nav>
+
+<div class="modal" id="txModal" onclick="if(event.target===this)closeModal('txModal')"><div class="sheet"><h3>Новая операция</h3>
+ <div class="field"><label>Тип операции</label><select id="txType"><option value="expense">Расход</option><option value="income">Доход</option></select></div>
+ <div class="field"><label>Сумма, ₽</label><input id="txAmount" type="number" min="0.01" step="0.01" placeholder="Например, 1250"></div>
+ <div class="field"><label>Название</label><input id="txTitle" placeholder="Например, продукты"></div>
+ <div class="field"><label>Категория</label><select id="txCategory"><option>Продукты</option><option>Транспорт</option><option>Дом</option><option>Покупки</option><option>Развлечения</option><option>Здоровье</option><option>Зарплата</option><option>Прочее</option></select></div>
+ <div class="field"><label>Дата</label><input id="txDate" type="date"></div>
+ <div class="sheetActions"><button class="btn secondary" onclick="closeModal('txModal')">Отмена</button><button class="btn" onclick="addTransaction()">Сохранить</button></div></div></div>
+<div class="modal" id="goalModal" onclick="if(event.target===this)closeModal('goalModal')"><div class="sheet"><h3>Новая финансовая цель</h3>
+ <div class="field"><label>Название цели</label><input id="goalTitle" placeholder="Например, отпуск"></div>
+ <div class="field"><label>Нужно накопить, ₽</label><input id="goalTarget" type="number" min="1" placeholder="100000"></div>
+ <div class="field"><label>Уже накоплено, ₽</label><input id="goalSaved" type="number" min="0" placeholder="0"></div>
+ <div class="field"><label>Желаемый срок (необязательно)</label><input id="goalDate" type="date"></div>
+ <div class="sheetActions"><button class="btn secondary" onclick="closeModal('goalModal')">Отмена</button><button class="btn" onclick="addGoal()">Создать цель</button></div></div></div>
+<script>
+const KEY='moneyquest.v1';
+const today=()=>new Date().toISOString().slice(0,10);
+const initial=()=>({transactions:[],goals:[],quests:[{id:'track',title:'Записать расходы за день',xp:20,done:false},{id:'save',title:'Пополнить одну из целей',xp:30,done:false},{id:'learn',title:'Прочитать финансовый совет',xp:15,done:false}],questDate:today()});
+let state=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return x&&Array.isArray(x.transactions)?x:initial()}catch(e){return initial()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function rub(n){return new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(Number(n)||0)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function monthTx(){let d=new Date();return state.transactions.filter(t=>{let x=new Date(t.date+'T12:00:00');return x.getMonth()===d.getMonth()&&x.getFullYear()===d.getFullYear()})}
+function totals(){let m=monthTx();return {balance:state.transactions.reduce((a,t)=>a+(t.type==='income'?t.amount:-t.amount),0),income:m.filter(t=>t.type==='income').reduce((a,t)=>a+t.amount,0),expenses:m.filter(t=>t.type==='expense').reduce((a,t)=>a+t.amount,0)}}
+function xp(){return state.quests.filter(q=>q.done).reduce((a,q)=>a+q.xp,0)}
+function goalCard(g){let pct=Math.min(100,Math.round(g.saved/Math.max(1,g.target)*100));return `<div class="card"><div class="goalrow"><div class="grow"><strong>${esc(g.title)}</strong><div class="sub">${rub(g.saved)} из ${rub(g.target)}${g.date?' · до '+new Date(g.date+'T12:00:00').toLocaleDateString('ru-RU'):''}</div></div><span class="pill">${pct}%</span></div><progress max="${g.target}" value="${Math.min(g.saved,g.target)}"></progress><div class="actions"><button class="btn secondary" onclick="contribute('${g.id}')">＋ Пополнить</button><button class="btn secondary" onclick="deleteGoal('${g.id}')">Удалить</button></div></div>`}
+function txRow(t){return `<div class="card txrow"><div style="font-size:20px">${t.type==='income'?'↙️':'↗️'}</div><div class="grow"><strong>${esc(t.title)}</strong><div class="sub">${esc(t.category)} · ${new Date(t.date+'T12:00:00').toLocaleDateString('ru-RU')}</div></div><strong class="${t.type==='income'?'positive':'negative'}">${t.type==='income'?'+':'−'}${rub(t.amount)}</strong><button class="btn ghost" onclick="deleteTx('${t.id}')">×</button></div>`}
+function render(){
+ if(state.questDate!==today()){state.questDate=today();state.quests.forEach(q=>q.done=false);localStorage.setItem(KEY,JSON.stringify(state))}
+ let t=totals(),points=xp(),level=Math.floor(points/100)+1,rem=points%100;
+ document.getElementById('balance').textContent=rub(t.balance);document.getElementById('income').textContent=rub(t.income);document.getElementById('expenses').textContent=rub(t.expenses);
+ document.getElementById('xp').textContent=points+' XP';document.getElementById('xpNext').textContent=rem+' / 100 XP';document.getElementById('xpBar').style.width=rem+'%';document.getElementById('levelPill').textContent='Уровень '+level;
+ document.getElementById('homeGoals').innerHTML=state.goals.length?state.goals.slice(0,2).map(goalCard).join(''):'<div class="empty">Пока нет целей. Создай первую — например, финансовую подушку или отпуск.</div>';
+ document.getElementById('allGoals').innerHTML=state.goals.length?state.goals.map(goalCard).join(''):'<div class="empty">Здесь появятся твои цели и прогресс накоплений.</div>';
+ document.getElementById('homeQuests').innerHTML=state.quests.map(q=>`<div class="taskrow"><input type="checkbox" ${q.done?'checked':''} onchange="toggleQuest('${q.id}')"><div class="grow">${esc(q.title)}</div><span class="pill">+${q.xp} XP</span></div>`).join('');
+ document.getElementById('questCount').textContent=state.quests.filter(q=>q.done).length+'/'+state.quests.length;
+ document.getElementById('recent').innerHTML=state.transactions.length?state.transactions.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(txRow).join(''):'<div class="empty">Добавь первую операцию, чтобы увидеть финансовую картину.</div>';
+ renderHistory();
+}
+function renderHistory(){let f=document.getElementById('filter')?.value||'all',p=document.getElementById('period')?.value||'all';let arr=state.transactions.slice().sort((a,b)=>b.date.localeCompare(a.date));if(f!=='all')arr=arr.filter(t=>t.type===f);if(p==='month'){let ids=new Set(monthTx().map(t=>t.id));arr=arr.filter(t=>ids.has(t.id))}document.getElementById('transactions').innerHTML=arr.length?arr.map(txRow).join(''):'<div class="empty">Операций пока нет.</div>'}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+function openModal(id){document.getElementById(id).classList.add('show');if(id==='txModal')document.getElementById('txDate').value=today()}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function addTransaction(){let amount=Number(document.getElementById('txAmount').value);if(!(amount>0)){alert('Укажи сумму больше нуля.');return}state.transactions.push({id:crypto.randomUUID(),type:document.getElementById('txType').value,amount,title:document.getElementById('txTitle').value.trim()||document.getElementById('txCategory').value,category:document.getElementById('txCategory').value,date:document.getElementById('txDate').value||today()});closeModal('txModal');['txAmount','txTitle'].forEach(id=>document.getElementById(id).value='');save()}
+function addGoal(){let target=Number(document.getElementById('goalTarget').value),saved=Number(document.getElementById('goalSaved').value)||0,title=document.getElementById('goalTitle').value.trim();if(!(target>0)){alert('Укажи целевую сумму больше нуля.');return}state.goals.push({id:crypto.randomUUID(),title:title||'Моя цель',target,saved:Math.max(0,saved),date:document.getElementById('goalDate').value});closeModal('goalModal');['goalTitle','goalTarget','goalSaved','goalDate'].forEach(id=>document.getElementById(id).value='');save()}
+function contribute(id){let g=state.goals.find(x=>x.id===id);if(!g)return;let v=Number(prompt('Сколько рублей добавить в цель «'+g.title+'»?'));if(v>0){g.saved+=v;let q=state.quests.find(x=>x.id==='save');if(q)q.done=true;save()}}
+function deleteGoal(id){if(confirm('Удалить эту цель?')){state.goals=state.goals.filter(x=>x.id!==id);save()}}
+function deleteTx(id){if(confirm('Удалить операцию?')){state.transactions=state.transactions.filter(x=>x.id!==id);save()}}
+function toggleQuest(id){let q=state.quests.find(x=>x.id===id);if(q){q.done=!q.done;save()}}
+function parseCSVLine(line,sep){let a=[],s='',q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'){if(q&&line[i+1]==='"'){s+='"';i++}else q=!q}else if(c===sep&&!q){a.push(s);s=''}else s+=c}a.push(s);return a}
+function importCSV(ev){let file=ev.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let lines=String(r.result).replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);if(lines.length<2)throw Error('В файле нет строк с операциями');let sep=lines[0].includes(';')?';':',';let h=parseCSVLine(lines[0],sep).map(x=>x.toLowerCase().trim());let idx=names=>h.findIndex(x=>names.some(n=>x.includes(n)));let ai=idx(['amount','сумма','sum']);if(ai<0)throw Error('Не найдена колонка суммы');let di=idx(['date','дата']),ti=idx(['description','описание','назначение','name']),ki=idx(['type','тип','операция']);let added=0;for(let line of lines.slice(1)){let c=parseCSVLine(line,sep);let raw=(c[ai]||'').replace(/\s/g,'').replace(',','.').replace('−','-');let n=Number(raw);if(!Number.isFinite(n))continue;let typ=ki>=0?(c[ki]||'').toLowerCase():'';let type=n<0?'expense':(/доход|income|поступ/.test(typ)?'income':'expense');let date=di>=0?(c[di]||'').trim():today();if(/^\d{2}\.\d{2}\.\d{4}$/.test(date)){let [d,m,y]=date.split('.');date=`${y}-${m}-${d}`}else if(!/^\d{4}-\d{2}-\d{2}$/.test(date))date=today();state.transactions.push({id:crypto.randomUUID(),type,amount:Math.abs(n),title:ti>=0?(c[ti]||'Импорт'): 'Импортированная операция',category:'Импорт',date});added++}save();document.getElementById('importStatus').textContent='Импортировано операций: '+added+'. Сверь суммы и типы с исходной выпиской.'}catch(e){document.getElementById('importStatus').textContent='Ошибка импорта: '+e.message}ev.target.value=''};r.readAsText(file,'UTF-8')}
+function exportCSV(){let rows=[['date','type','amount','title','category'],...state.transactions.map(t=>[t.date,t.type,t.amount,t.title,t.category])];let csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\n');download(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}),'money-quest-operations.csv')}
+function backup(){download(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),'money-quest-backup.json')}
+function restore(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.transactions)||!Array.isArray(x.goals)||!Array.isArray(x.quests))throw Error();state=x;save();alert('Резервная копия восстановлена.')}catch(e){alert('Не удалось восстановить файл. Проверь, что это резервная копия MONEY QUEST.')}ev.target.value=''};r.readAsText(f)}
+function resetData(){if(confirm('Точно удалить все операции, цели и прогресс? Это действие нельзя отменить.')){state=initial();save()}}
+function download(blob,name){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+render();
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+</script>
+</body></html>
